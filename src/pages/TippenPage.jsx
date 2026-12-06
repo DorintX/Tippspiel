@@ -30,7 +30,8 @@ export default function TippenPage() {
   const { current, error: currentError } = useCurrentMatchday();
 
   // Spieltag aus der URL, sonst der aktuelle
-  const matchday = Number(matchdayParam) || current;
+  const fromUrl = Number(matchdayParam);
+  const matchday = Number.isInteger(fromUrl) && fromUrl >= 1 && fromUrl <= 34 ? fromUrl : current;
 
   const [matches, setMatches] = useState([]);
   const [drafts, setDrafts] = useState({}); // { [matchId]: { home: '2', away: '1' } }
